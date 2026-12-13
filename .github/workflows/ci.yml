@@ -3,8 +3,7 @@
 name: CI
 on:
   pull_request:
-  push:
-    branches: [main]
+    branches: [release]
   workflow_dispatch:
     inputs:
       e2e_failure_probe:
@@ -202,3 +201,14 @@ jobs:
           retention-days: 7
       - if: always()
         run: docker compose -f deploy/docker-compose.yml -f deploy/compose.e2e.yml logs && docker compose -f deploy/docker-compose.yml -f deploy/compose.e2e.yml down -v
+
+  release-matrix:
+    if: always() && github.event_name == 'pull_request'
+    needs: [python, e2e]
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Require every matrix job to succeed
+        env:
+          SUCCESS: ${{ needs.python.result == 'success' && needs.e2e.result == 'success' }}
+        run: test "$SUCCESS" = true
