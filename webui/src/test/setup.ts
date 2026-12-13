@@ -1,4 +1,5 @@
 import "@testing-library/jest-dom/vitest";
+(globalThis as typeof globalThis & { restoreNativeTransport(): void }).restoreNativeTransport();
 
 const values = new Map<string, string>();
 Object.defineProperty(window, "localStorage", {

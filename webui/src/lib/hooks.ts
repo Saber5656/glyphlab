@@ -126,8 +126,8 @@ export function useUploadQueue(projectId: string) {
     });
     const items = queue.data;
     const [queueFull, setQueueFull] = useState(false);
-    const fullAtPending = useRef<number>();
-    const current = useRef<{ id: string; controller: AbortController }>();
+    const fullAtPending = useRef<number | undefined>(undefined);
+    const current = useRef<{ id: string; controller: AbortController } | undefined>(undefined);
     const mounted = useRef(true);
     const validating = useRef(0);
     const update = useCallback(

@@ -2,7 +2,8 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
     test: {
-        environment: "./src/test/environment.ts",
+        environment: "jsdom",
+        execArgv: ["--import", new URL("./src/test/native-transport.mjs", import.meta.url).href],
         environmentOptions: { jsdom: { url: "http://localhost/" } },
         setupFiles: ["./src/test/setup.ts"],
         globals: true,
