@@ -7,7 +7,7 @@ name = "glyphlab-service"
 version = "0.1.0.dev0"
 classifiers = ["Private :: Do Not Upload"]
 requires-python = ">=3.11"
-dependencies = ["glyphlab", "fastapi>=0.115", "uvicorn>=0.34", "pydantic-settings>=2.8", "sqlalchemy>=2.0", "alembic>=1.15", "boto3>=1.37", "python-multipart>=0.0.20", "slowapi>=0.1.9"]
+dependencies = ["glyphlab", "fastapi>=0.115", "uvicorn>=0.34", "pydantic-settings>=2.8", "sqlalchemy>=2.0", "alembic>=1.15", "boto3>=1.37", "python-multipart>=0.0.34", "slowapi>=0.1.9"]
 
 [project.optional-dependencies]
 qa = ["glyphlab[qa]"]
